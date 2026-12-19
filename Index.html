@@ -1,0 +1,1076 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волшебный мир Нового года — Образовательный портал (1–4 классы)</title>
+    <!-- Подключаем Tailwind CSS для адаптивной и красивой вёрстки -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключаем дружелюбный и легко читаемый шрифт Nunito для детей -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        winterDark: '#102a4c',
+                        winterBlue: '#1d4e89',
+                        snowWhite: '#f7fbff',
+                        warmGold: '#f6c453',
+                        firGreen: '#1f7a5c',
+                        accentRed: '#d94f4f',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f7fbff;
+            color: #102a4c;
+            overflow-x: hidden;
+        }
+
+        /* Мерцающая гирлянда в шапке */
+        .garland-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            position: relative;
+            width: 100%;
+            height: 28px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .garland-wire {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+        }
+        .bulb {
+            width: 12px;
+            height: 16px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            margin-top: 8px;
+            position: relative;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 3px;
+            width: 6px;
+            height: 5px;
+            background: #2c3e50;
+            border-radius: 2px;
+        }
+        .bulb-gold { background: #f6c453; box-shadow: 0 0 10px #f6c453; animation-delay: 0s; }
+        .bulb-red { background: #d94f4f; box-shadow: 0 0 10px #d94f4f; animation-delay: 0.5s; }
+        .bulb-green { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; animation-delay: 1s; }
+        .bulb-blue { background: #5dade2; box-shadow: 0 0 10px #5dade2; animation-delay: 1.5s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.9); }
+        }
+
+        /* Анимация падающих снежинок в Hero-секции */
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.8);
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(620px) translateX(30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Плавное появление скрытых блоков */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Мягкое покачивание для декоративных элементов */
+        .float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-warmGold selection:text-winterDark">
+
+    <!-- ==================== ВЕРХНЕЕ ЛИПКОЕ МЕНЮ ==================== -->
+    <header class="sticky top-0 z-50 bg-winterDark/95 backdrop-blur-md text-white shadow-lg border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Логотип -->
+                <a href="#home" class="flex items-center gap-2.5 font-extrabold text-lg sm:text-xl tracking-tight hover:text-warmGold transition">
+                    <span class="text-2xl" aria-hidden="true">🎄</span>
+                    <span>Новый год <span class="text-warmGold">1–4 кл.</span></span>
+                </a>
+
+                <!-- Навигация для компьютеров -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm lg:text-base font-bold">
+                    <a href="#home" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-warmGold transition">Главная</a>
+                    <a href="#history" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-warmGold transition">История</a>
+                    <a href="#countries" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-warmGold transition">Страны мира</a>
+                    <a href="#science" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-warmGold transition">Секреты зимы</a>
+                    <a href="#quiz" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-warmGold transition">Викторина</a>
+                    <a href="#workshop" class="px-3 py-2 rounded-xl bg-warmGold text-winterDark hover:bg-yellow-300 transition shadow-sm">Мастерская</a>
+                </nav>
+
+                <!-- Кнопка мобильного меню -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl hover:bg-white/10 focus:outline-none" aria-label="Открыть меню">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-winterBlue border-t border-white/10 px-4 py-3 space-y-1">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl font-bold hover:bg-white/10">🏠 Главная</a>
+            <a href="#history" class="mobile-link block px-4 py-2.5 rounded-xl font-bold hover:bg-white/10">📜 История</a>
+            <a href="#countries" class="mobile-link block px-4 py-2.5 rounded-xl font-bold hover:bg-white/10">🌍 Страны мира</a>
+            <a href="#science" class="mobile-link block px-4 py-2.5 rounded-xl font-bold hover:bg-white/10">🔬 Секреты зимы</a>
+            <a href="#quiz" class="mobile-link block px-4 py-2.5 rounded-xl font-bold hover:bg-white/10">🎯 Викторина</a>
+            <a href="#workshop" class="mobile-link block px-4 py-2.5 rounded-xl font-bold bg-warmGold text-winterDark">✂️ Мастерская</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO-БАННЕР (ТИТУЛЬНИК) ==================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-winterDark via-winterBlue to-[#2663a8] text-white pb-16 pt-2">
+        <!-- Мерцающая гирлянда -->
+        <div class="garland-container mb-4" aria-hidden="true">
+            <div class="garland-wire"></div>
+            <div class="bulb bulb-gold"></div>
+            <div class="bulb bulb-red"></div>
+            <div class="bulb bulb-green"></div>
+            <div class="bulb bulb-blue"></div>
+            <div class="bulb bulb-gold"></div>
+            <div class="bulb bulb-red"></div>
+            <div class="bulb bulb-green"></div>
+            <div class="bulb bulb-blue"></div>
+            <div class="bulb bulb-gold"></div>
+            <div class="bulb bulb-red"></div>
+            <div class="bulb bulb-green"></div>
+            <div class="bulb bulb-blue"></div>
+            <div class="bulb bulb-gold hidden sm:block"></div>
+            <div class="bulb bulb-red hidden sm:block"></div>
+            <div class="bulb bulb-green hidden md:block"></div>
+            <div class="bulb bulb-blue hidden md:block"></div>
+        </div>
+
+        <!-- Контейнер для падающих снежинок (генерируется через JS) -->
+        <div id="snow-container" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Текстовая часть титульника -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-sm font-bold text-warmGold mb-4">
+                        <span>❄️</span> Образовательный портал для 1–4 классов
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-5 drop-shadow-md">
+                        Волшебный мир <span class="text-warmGold">Нового года</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-blue-100 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Образовательный портал для учеников 1–4 классов: история праздника, традиции разных стран, зимние чудеса и весёлая викторина.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#welcome" class="inline-flex items-center gap-2 bg-warmGold hover:bg-yellow-300 text-winterDark font-extrabold text-lg px-7 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition">
+                            Начать путешествие ↓
+                        </a>
+                        <a href="#quiz" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-lg px-6 py-3.5 rounded-2xl backdrop-blur-sm transition">
+                            🎯 К викторине
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Яркая встроенная SVG-сцена (Ёлка, подарки, звёзды, снеговик) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-md float-slow">
+                        <svg viewBox="0 0 420 340" class="w-full h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Новогодняя ёлка со звёздами, подарками и весёлым снеговиком">
+                            <!-- Ночное небо и луна -->
+                            <circle cx="350" cy="58" r="28" fill="#f6c453" opacity="0.95"/>
+                            <circle cx="360" cy="52" r="24" fill="#1d4e89"/>
+                            <!-- Звёздочки -->
+                            <g fill="#f6c453">
+                                <polygon points="55,35 58,43 66,43 60,48 62,56 55,51 48,56 50,48 44,43 52,43"/>
+                                <polygon points="275,28 277,34 283,34 278,38 280,44 275,40 270,44 272,38 267,34 273,34"/>
+                                <circle cx="110" cy="65" r="3"/>
+                                <circle cx="315" cy="110" r="2.5"/>
+                                <circle cx="40" cy="120" r="2.5"/>
+                            </g>
+                            <!-- Сугробы -->
+                            <ellipse cx="210" cy="315" rx="205" ry="42" fill="#e6f2ff"/>
+                            <ellipse cx="140" cy="322" rx="140" ry="30" fill="#f7fbff"/>
+
+                            <!-- Новогодняя ёлка -->
+                            <rect x="148" y="258" width="24" height="36" rx="4" fill="#6b4226"/>
+                            <!-- Ярусы ели -->
+                            <polygon points="160,150 65,268 255,268" fill="#165e46"/>
+                            <polygon points="160,105 82,215 238,215" fill="#1f7a5c"/>
+                            <polygon points="160,62 102,155 218,155" fill="#279671"/>
+                            <!-- Звезда на макушке -->
+                            <polygon points="160,34 167,50 184,50 170,60 175,76 160,66 145,76 150,60 136,50 153,50" fill="#f6c453" stroke="#fff3c4" stroke-width="1.5"/>
+                            <!-- Гирлянда на ёлке -->
+                            <path d="M120 135 Q160 155 200 135" fill="none" stroke="#f6c453" stroke-width="3" stroke-dasharray="6,6"/>
+                            <path d="M98 195 Q160 220 222 195" fill="none" stroke="#f6c453" stroke-width="3" stroke-dasharray="6,6"/>
+                            <path d="M82 248 Q160 272 238 248" fill="none" stroke="#f6c453" stroke-width="3" stroke-dasharray="6,6"/>
+                            <!-- Шарики -->
+                            <circle cx="140" cy="125" r="7" fill="#d94f4f"/>
+                            <circle cx="182" cy="142" r="7" fill="#f6c453"/>
+                            <circle cx="122" cy="182" r="8" fill="#5dade2"/>
+                            <circle cx="165" cy="175" r="8" fill="#d94f4f"/>
+                            <circle cx="204" cy="196" r="8" fill="#f6c453"/>
+                            <circle cx="106" cy="238" r="9" fill="#f6c453"/>
+                            <circle cx="152" cy="245" r="9" fill="#5dade2"/>
+                            <circle cx="206" cy="240" r="9" fill="#d94f4f"/>
+
+                            <!-- Подарки под ёлкой -->
+                            <g>
+                                <rect x="78" y="266" width="44" height="36" rx="5" fill="#d94f4f"/>
+                                <rect x="96" y="266" width="8" height="36" fill="#f6c453"/>
+                                <rect x="78" y="280" width="44" height="7" fill="#f6c453"/>
+                                <rect x="128" y="274" width="38" height="30" rx="5" fill="#3b82f6"/>
+                                <rect x="144" y="274" width="6" height="30" fill="#ffffff"/>
+                                <rect x="128" y="286" width="38" height="6" fill="#ffffff"/>
+                                <rect x="174" y="268" width="42" height="34" rx="5" fill="#f6c453"/>
+                                <rect x="191" y="268" width="8" height="34" fill="#d94f4f"/>
+                            </g>
+
+                            <!-- Весёлый снеговик справа -->
+                            <g transform="translate(270, 148)">
+                                <!-- Тело -->
+                                <circle cx="52" cy="125" r="36" fill="#ffffff" stroke="#d6e8fa" stroke-width="3"/>
+                                <circle cx="52" cy="74" r="26" fill="#ffffff" stroke="#d6e8fa" stroke-width="3"/>
+                                <circle cx="52" cy="35" r="20" fill="#ffffff" stroke="#d6e8fa" stroke-width="3"/>
+                                <!-- Ручки-веточки -->
+                                <line x1="27" y1="74" x2="2" y2="55" stroke="#6b4226" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="77" y1="74" x2="104" y2="52" stroke="#6b4226" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Шарфик -->
+                                <rect x="31" y="50" width="42" height="10" rx="5" fill="#d94f4f"/>
+                                <path d="M62 56 L72 82 L60 84 L54 58 Z" fill="#d94f4f"/>
+                                <!-- Пуговки -->
+                                <circle cx="52" cy="74" r="3.5" fill="#102a4c"/>
+                                <circle cx="52" cy="88" r="3.5" fill="#102a4c"/>
+                                <!-- Лицо -->
+                                <circle cx="45" cy="31" r="2.8" fill="#102a4c"/>
+                                <circle cx="59" cy="31" r="2.8" fill="#102a4c"/>
+                                <polygon points="52,35 72,39 52,42" fill="#f97316"/>
+                                <path d="M44 43 Q52 49 60 43" fill="none" stroke="#102a4c" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Ведро-шапка -->
+                                <polygon points="36,18 68,18 63,-4 41,-4" fill="#1d4e89"/>
+                                <rect x="33" y="15" width="38" height="5" rx="2.5" fill="#f6c453"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Декоративная снежная волна внизу шапки -->
+        <div class="absolute bottom-0 left-0 right-0 leading-none">
+            <svg viewBox="0 0 1440 70" class="w-full h-10 sm:h-14 fill-snowWhite" preserveAspectRatio="none">
+                <path d="M0,32 C240,75 480,0 720,35 C960,70 1200,10 1440,40 L1440,70 L0,70 Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-20 py-12">
+
+        <!-- ==================== ПРИВЕТСТВЕННЫЙ БЛОК ==================== -->
+        <section id="welcome" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl shadow-md border border-blue-100 p-6 sm:p-10 text-center">
+                <span class="inline-block text-4xl mb-2" aria-hidden="true">⛄</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-winterDark mb-4">
+                    Привет, юный исследователь!
+                </h2>
+                <p class="text-lg text-slate-700 max-w-3xl mx-auto leading-relaxed mb-8">
+                    Скоро наступит самый волшебный праздник в году! А знаешь ли ты, почему мы наряжаем ёлку, где живёт Дед Мороз и как встречают Новый год в других странах? Листай наш сайт, узнавай удивительные факты и проверь свои знания в новогодней викторине!
+                </p>
+
+                <!-- Три карточки-анонса -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <a href="#history" class="group bg-blue-50/70 hover:bg-blue-50 border border-blue-100 rounded-2xl p-6 transition shadow-sm hover:shadow-md">
+                        <div class="w-12 h-12 rounded-2xl bg-winterBlue text-white flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">📜</div>
+                        <h3 class="text-xl font-extrabold text-winterDark mb-2">История праздника</h3>
+                        <p class="text-slate-600 text-base">Как царь Пётр I подарил нам зимний Новый год и когда появилась первая ёлка.</p>
+                    </a>
+                    <a href="#countries" class="group bg-amber-50/70 hover:bg-amber-50 border border-amber-100 rounded-2xl p-6 transition shadow-sm hover:shadow-md">
+                        <div class="w-12 h-12 rounded-2xl bg-warmGold text-winterDark flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">🌍</div>
+                        <h3 class="text-xl font-extrabold text-winterDark mb-2">Вокруг света</h3>
+                        <p class="text-slate-600 text-base">Необычные новогодние традиции в Италии, Японии, Испании и Финляндии.</p>
+                    </a>
+                    <a href="#science" class="group bg-emerald-50/70 hover:bg-emerald-50 border border-emerald-100 rounded-2xl p-6 transition shadow-sm hover:shadow-md">
+                        <div class="w-12 h-12 rounded-2xl bg-firGreen text-white flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">🔬</div>
+                        <h3 class="text-xl font-extrabold text-winterDark mb-2">Загадки и опыты</h3>
+                        <p class="text-slate-600 text-base">Секрет шестилучевой снежинки, домашний опыт со льдом и весёлый квиз.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 1: ИСТОРИЯ ==================== -->
+        <section id="history" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-blue-100 text-winterBlue font-extrabold text-sm px-4 py-1.5 rounded-full mb-3">Страница 1 • История</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-winterDark">Как появился Новый год в России?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Карточка 1: Весной и осенью -->
+                <article class="bg-white rounded-3xl shadow-md border border-blue-100 overflow-hidden flex flex-col hover:shadow-lg transition">
+                    <div class="h-48 bg-gradient-to-br from-emerald-100 to-amber-100 flex items-center justify-center p-4">
+                        <svg viewBox="0 0 220 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Весна и осень на Руси">
+                            <!-- Солнце -->
+                            <circle cx="110" cy="48" r="24" fill="#f6c453"/>
+                            <!-- Весенняя половина (слева) -->
+                            <path d="M10 135 Q60 95 110 135 Z" fill="#1f7a5c"/>
+                            <circle cx="48" cy="108" r="14" fill="#2ecc71"/>
+                            <circle cx="62" cy="100" r="12" fill="#27ae60"/>
+                            <rect x="52" y="114" width="6" height="18" fill="#6b4226"/>
+                            <!-- Осенняя половина (справа) -->
+                            <path d="M110 135 Q160 95 210 135 Z" fill="#d97706"/>
+                            <circle cx="164" cy="106" r="14" fill="#f59e0b"/>
+                            <circle cx="178" cy="112" r="11" fill="#d94f4f"/>
+                            <rect x="166" y="115" width="6" height="17" fill="#6b4226"/>
+                            <!-- Таблички дат -->
+                            <rect x="20" y="18" width="64" height="24" rx="8" fill="#ffffff" opacity="0.9"/>
+                            <text x="52" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#1f7a5c">1 МАРТА</text>
+                            <rect x="134" y="18" width="70" height="24" rx="8" fill="#ffffff" opacity="0.9"/>
+                            <text x="169" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">1 СЕНТЯБРЯ</text>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-extrabold text-winterDark mb-2">Весной и осенью</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Давным-давно на Руси Новый год встречали не зимой, а весной — <strong>1 марта</strong>, когда пробуждалась природа. Позже праздник перенесли на <strong>1 сентября</strong> — время сбора богатого урожая.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Карточка 2: Указ Петра I -->
+                <article class="bg-white rounded-3xl shadow-md border border-blue-100 overflow-hidden flex flex-col hover:shadow-lg transition">
+                    <div class="h-48 bg-gradient-to-br from-winterDark to-winterBlue flex items-center justify-center p-4">
+                        <svg viewBox="0 0 220 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Свиток указа Петра Первого и фейерверк">
+                            <!-- Фейерверк -->
+                            <g stroke="#f6c453" stroke-width="2.5" stroke-linecap="round">
+                                <line x1="42" y1="22" x2="42" y2="48"/>
+                                <line x1="29" y1="35" x2="55" y2="35"/>
+                                <line x1="33" y1="26" x2="51" y2="44"/>
+                                <line x1="51" y1="26" x2="33" y2="44"/>
+                            </g>
+                            <g stroke="#d94f4f" stroke-width="2" stroke-linecap="round">
+                                <line x1="180" y1="28" x2="180" y2="48"/>
+                                <line x1="170" y1="38" x2="190" y2="38"/>
+                                <line x1="173" y1="31" x2="187" y2="45"/>
+                                <line x1="187" y1="31" x2="173" y2="45"/>
+                            </g>
+                            <!-- Свиток -->
+                            <rect x="65" y="25" width="90" height="105" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                            <rect x="58" y="20" width="104" height="12" rx="6" fill="#f59e0b"/>
+                            <rect x="58" y="122" width="104" height="12" rx="6" fill="#f59e0b"/>
+                            <text x="110" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="#102a4c">УКАЗ</text>
+                            <text x="110" y="74" text-anchor="middle" font-size="14" font-weight="900" fill="#d94f4f">1699 год</text>
+                            <text x="110" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#102a4c">Праздновать</text>
+                            <text x="110" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#1f7a5c">1 ЯНВАРЯ!</text>
+                            <!-- Печать -->
+                            <circle cx="138" cy="112" r="9" fill="#d94f4f"/>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-extrabold text-winterDark mb-2">Указ Петра I (1699 год)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Царь Пётр I издал указ отмечать Новый год <strong>1 января</strong>. Он велел украшать дома еловыми и сосновыми ветками, зажигать огни, пускать фейерверки и поздравлять друг друга!
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Карточка 3: Первая новогодняя ёлка -->
+                <article class="bg-white rounded-3xl shadow-md border border-blue-100 overflow-hidden flex flex-col hover:shadow-lg transition">
+                    <div class="h-48 bg-gradient-to-br from-red-50 to-amber-100 flex items-center justify-center p-4">
+                        <svg viewBox="0 0 220 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Первая домашняя новогодняя ёлка со сладостями">
+                            <!-- Ёлка -->
+                            <rect x="103" y="118" width="14" height="22" fill="#6b4226"/>
+                            <polygon points="110,55 58,122 162,122" fill="#165e46"/>
+                            <polygon points="110,30 70,86 150,86" fill="#1f7a5c"/>
+                            <polygon points="110,12 114,22 125,22 116,28 119,38 110,32 101,38 104,28 95,22 106,22" fill="#f6c453"/>
+                            <!-- Конфеты и пряники -->
+                            <circle cx="94" cy="68" r="6" fill="#d94f4f"/>
+                            <circle cx="126" cy="72" r="6" fill="#f6c453"/>
+                            <rect x="82" y="96" width="14" height="10" rx="4" fill="#d97706"/>
+                            <rect x="122" y="98" width="14" height="10" rx="4" fill="#d94f4f"/>
+                            <circle cx="110" cy="108" r="6" fill="#f6c453"/>
+                            <!-- Свечка -->
+                            <rect x="44" y="95" width="8" height="28" rx="2" fill="#ffffff" stroke="#cbd5e1"/>
+                            <path d="M48 83 Q53 90 48 95 Q43 90 48 83 Z" fill="#f59e0b"/>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-extrabold text-winterDark mb-2">Первая новогодняя ёлка</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Сначала ёлки ставили на крышах и у ворот, а традиция наряжать пушистую красавицу дома <strong>игрушками, орехами и сладостями</strong> появилась в XIX веке.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 2: СТРАНЫ МИРА ==================== -->
+        <section id="countries" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-amber-100 text-amber-900 font-extrabold text-sm px-4 py-1.5 rounded-full mb-3">Страница 2 • Вокруг света</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-winterDark">Новый год в разных странах</h2>
+                <p class="text-slate-600 mt-2 text-lg">Нажми на кнопку на карточке, чтобы открыть секретный факт!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                <!-- Италия -->
+                <div class="bg-white rounded-3xl shadow-md border border-blue-100 p-6 flex flex-col justify-between hover:shadow-lg transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-black text-winterDark flex items-center gap-2">
+                                <!-- Флаг Италии -->
+                                <svg class="w-8 h-6 rounded shadow-sm" viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>
+                                Италия
+                            </h3>
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Фея Бефана</span>
+                        </div>
+                        <div class="h-36 bg-indigo-950 rounded-2xl mb-4 flex items-center justify-center p-2 overflow-hidden">
+                            <svg viewBox="0 0 240 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Добрая фея Бефана и подарки">
+                                <circle cx="40" cy="28" r="14" fill="#f6c453"/>
+                                <circle cx="195" cy="24" r="3" fill="#ffffff"/>
+                                <circle cx="165" cy="40" r="2" fill="#f6c453"/>
+                                <!-- Метла -->
+                                <line x1="65" y1="84" x2="165" y2="54" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+                                <polygon points="68,83 45,78 52,98" fill="#f6c453"/>
+                                <!-- Шляпа феи -->
+                                <polygon points="118,22 98,52 138,52" fill="#7e22ce"/>
+                                <ellipse cx="118" cy="52" rx="26" ry="6" fill="#6b21a8"/>
+                                <!-- Носок с подарком -->
+                                <path d="M185 65 L205 65 L205 95 Q205 108 190 108 L180 108 Q172 108 172 98 Q172 90 185 90 Z" fill="#d94f4f"/>
+                                <rect x="183" y="60" width="24" height="8" rx="3" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed mb-4">
+                            В Италии вместо Деда Мороза к детям прилетает добрая <strong>фея Бефана</strong> и оставляет подарки в чулочках. А на праздничный стол подают <strong>чечевицу</strong> — считается, что она приносит удачу!
+                        </p>
+                    </div>
+                    <div>
+                        <button type="button" onclick="toggleFact('fact-italy', this)" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-winterBlue font-extrabold text-sm transition flex items-center justify-center gap-2">
+                            ✨ Узнать интересный факт
+                        </button>
+                        <div id="fact-italy" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950 fade-in">
+                            <strong>Интересный факт:</strong> Итальянцы верят, что чечевица похожа на маленькие золотые монетки, поэтому чем больше её съешь — тем богаче будет год!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Япония -->
+                <div class="bg-white rounded-3xl shadow-md border border-blue-100 p-6 flex flex-col justify-between hover:shadow-lg transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-black text-winterDark flex items-center gap-2">
+                                <!-- Флаг Японии -->
+                                <svg class="w-8 h-6 rounded shadow-sm border border-slate-200" viewBox="0 0 30 20"><rect width="30" height="20" fill="#ffffff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>
+                                Япония
+                            </h3>
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-red-100 text-red-800 px-3 py-1 rounded-full">108 ударов</span>
+                        </div>
+                        <div class="h-36 bg-gradient-to-b from-sky-100 to-blue-50 rounded-2xl mb-4 flex items-center justify-center p-2 overflow-hidden">
+                            <svg viewBox="0 0 240 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Японский колокол и воздушный змей">
+                                <!-- Крыша храма -->
+                                <path d="M35 45 Q90 25 145 45 L135 55 L45 55 Z" fill="#d94f4f"/>
+                                <rect x="52" y="55" width="8" height="55" fill="#7c2d12"/>
+                                <rect x="120" y="55" width="8" height="55" fill="#7c2d12"/>
+                                <!-- Колокол -->
+                                <path d="M74 58 L106 58 L112 96 L68 96 Z" fill="#475569"/>
+                                <text x="90" y="83" text-anchor="middle" font-size="14" font-weight="900" fill="#f6c453">108</text>
+                                <!-- Воздушный змей -->
+                                <polygon points="185,22 212,44 185,66 158,44" fill="#f6c453" stroke="#d94f4f" stroke-width="3"/>
+                                <path d="M185 66 Q175 88 195 108" fill="none" stroke="#1d4e89" stroke-width="2" stroke-dasharray="4,3"/>
+                            </svg>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed mb-4">
+                            В новогоднюю ночь в японских храмах звонят в большой колокол ровно <strong>108 раз</strong>, чтобы прогнать все обиды и плохие мысли. А утром дети весело запускают <strong>воздушных змеев</strong>!
+                        </p>
+                    </div>
+                    <div>
+                        <button type="button" onclick="toggleFact('fact-japan', this)" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-winterBlue font-extrabold text-sm transition flex items-center justify-center gap-2">
+                            ✨ Узнать интересный факт
+                        </button>
+                        <div id="fact-japan" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950 fade-in">
+                            <strong>Интересный факт:</strong> В Японии на Новый год принято смеяться в первую секунду нового года — считается, что смех привлекает счастье!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Испания -->
+                <div class="bg-white rounded-3xl shadow-md border border-blue-100 p-6 flex flex-col justify-between hover:shadow-lg transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-black text-winterDark flex items-center gap-2">
+                                <!-- Флаг Испании -->
+                                <svg class="w-8 h-6 rounded shadow-sm" viewBox="0 0 30 20"><rect width="30" height="5" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/><rect y="15" width="30" height="5" fill="#aa151b"/></svg>
+                                Испания
+                            </h3>
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 px-3 py-1 rounded-full">12 виноградин</span>
+                        </div>
+                        <div class="h-36 bg-gradient-to-b from-winterDark to-winterBlue rounded-2xl mb-4 flex items-center justify-center p-2 overflow-hidden">
+                            <svg viewBox="0 0 240 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Часы бьют двенадцать и гроздь винограда">
+                                <!-- Часы -->
+                                <circle cx="75" cy="60" r="36" fill="#ffffff" stroke="#f6c453" stroke-width="5"/>
+                                <line x1="75" y1="60" x2="75" y2="34" stroke="#102a4c" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="75" y1="60" x2="75" y2="38" stroke="#d94f4f" stroke-width="2" stroke-linecap="round"/>
+                                <text x="75" y="34" text-anchor="middle" font-size="9" font-weight="900" fill="#102a4c">12</text>
+                                <!-- Гроздь зелёного винограда -->
+                                <g fill="#4ade80" stroke="#15803d" stroke-width="1.5">
+                                    <circle cx="160" cy="44" r="9"/>
+                                    <circle cx="176" cy="44" r="9"/>
+                                    <circle cx="192" cy="44" r="9"/>
+                                    <circle cx="168" cy="59" r="9"/>
+                                    <circle cx="184" cy="59" r="9"/>
+                                    <circle cx="176" cy="74" r="9"/>
+                                    <circle cx="176" cy="89" r="8"/>
+                                </g>
+                                <path d="M176 35 L182 22" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed mb-4">
+                            В Испании есть очень весёлая традиция: пока главные часы бьют 12 раз, нужно успеть съесть <strong>12 виноградин</strong> — по одной на каждый удар — и загадать желание!
+                        </p>
+                    </div>
+                    <div>
+                        <button type="button" onclick="toggleFact('fact-spain', this)" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-winterBlue font-extrabold text-sm transition flex items-center justify-center gap-2">
+                            ✨ Узнать интересный факт
+                        </button>
+                        <div id="fact-spain" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950 fade-in">
+                            <strong>Интересный факт:</strong> 12 виноградин символизируют 12 месяцев года. Если успеешь съесть все — каждый месяц будет счастливым!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Финляндия -->
+                <div class="bg-white rounded-3xl shadow-md border border-blue-100 p-6 flex flex-col justify-between hover:shadow-lg transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-black text-winterDark flex items-center gap-2">
+                                <!-- Флаг Финляндии -->
+                                <svg class="w-8 h-6 rounded shadow-sm border border-slate-200" viewBox="0 0 30 20"><rect width="30" height="20" fill="#ffffff"/><rect y="7" width="30" height="6" fill="#003580"/><rect x="8" width="6" height="20" fill="#003580"/></svg>
+                                Финляндия
+                            </h3>
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Йоулупукки</span>
+                        </div>
+                        <div class="h-36 bg-gradient-to-b from-[#0b1f3a] via-[#134e5e] to-[#1f7a5c] rounded-2xl mb-4 flex items-center justify-center p-2 overflow-hidden">
+                            <svg viewBox="0 0 240 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Северное сияние и олень в Лапландии">
+                                <!-- Северное сияние -->
+                                <path d="M10 35 Q70 5 130 35 T235 25" fill="none" stroke="#4ade80" stroke-width="10" opacity="0.45" stroke-linecap="round"/>
+                                <path d="M20 48 Q90 20 150 48 T230 40" fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.4" stroke-linecap="round"/>
+                                <!-- Снег -->
+                                <ellipse cx="120" cy="118" rx="130" ry="22" fill="#f7fbff"/>
+                                <!-- Олень -->
+                                <rect x="75" y="74" width="38" height="20" rx="9" fill="#92400e"/>
+                                <rect x="80" y="90" width="5" height="18" fill="#78350f"/>
+                                <rect x="103" y="90" width="5" height="18" fill="#78350f"/>
+                                <circle cx="116" cy="66" r="10" fill="#92400e"/>
+                                <circle cx="126" cy="66" r="3.5" fill="#d94f4f"/>
+                                <!-- Рога -->
+                                <path d="M114 57 L110 42 M110 48 L104 45 M118 57 L124 43" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Сани с подарком -->
+                                <path d="M145 86 L195 86 L188 102 L152 102 Z" fill="#d94f4f"/>
+                                <rect x="160" y="70" width="22" height="18" rx="3" fill="#f6c453"/>
+                            </svg>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed mb-4">
+                            Главного зимнего волшебника в Финляндии зовут <strong>Йоулупукки</strong>. Он живёт в сказочной снежной <strong>Лапландии</strong>, а подарки детям развозит на быстрых северных оленях!
+                        </p>
+                    </div>
+                    <div>
+                        <button type="button" onclick="toggleFact('fact-finland', this)" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-winterBlue font-extrabold text-sm transition flex items-center justify-center gap-2">
+                            ✨ Узнать интересный факт
+                        </button>
+                        <div id="fact-finland" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950 fade-in">
+                            <strong>Интересный факт:</strong> В Лапландии зимой можно увидеть настоящее чудо природы — разноцветное Северное сияние прямо в ночном небе!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 3: СЕКРЕТЫ ЗИМЫ И НАУКА ==================== -->
+        <section id="science" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-emerald-100 text-firGreen font-extrabold text-sm px-4 py-1.5 rounded-full mb-3">Страница 3 • Наука и чудеса</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-winterDark">Секреты зимы и наука</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Карточка 1: Снежинка -->
+                <article class="bg-white rounded-3xl shadow-md border border-blue-100 p-6 flex flex-col hover:shadow-lg transition">
+                    <div class="h-44 bg-gradient-to-br from-sky-100 to-blue-200 rounded-2xl mb-5 flex items-center justify-center">
+                        <svg viewBox="0 0 160 160" class="w-32 h-32 text-winterBlue" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Шестилучевая снежинка">
+                            <g stroke="#1d4e89" stroke-width="5" stroke-linecap="round">
+                                <line x1="80" y1="15" x2="80" y2="145"/>
+                                <line x1="24" y1="47" x2="136" y2="113"/>
+                                <line x1="136" y1="47" x2="24" y2="113"/>
+                                <!-- Веточки -->
+                                <polyline points="68,32 80,44 92,32" fill="none"/>
+                                <polyline points="68,128 80,116 92,128" fill="none"/>
+                                <polyline points="34,66 49,62 45,47" fill="none"/>
+                                <polyline points="126,94 111,98 115,113" fill="none"/>
+                                <polyline points="115,47 111,62 126,66" fill="none"/>
+                                <polyline points="45,113 49,98 34,94" fill="none"/>
+                            </g>
+                            <circle cx="80" cy="80" r="10" fill="#f7fbff" stroke="#1d4e89" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-winterDark mb-2">Почему у снежинки 6 лучей?</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Снежинка рождается высоко в холодном облаке из крошечной капельки воды. Молекулы воды при замерзании всегда соединяются в шестиугольник, поэтому у снежинки <strong>6 лучей</strong>. А пока она падает вниз, ветер и мороз рисуют на ней уникальный узор — двух одинаковых снежинок не бывает!
+                    </p>
+                </article>
+
+                <!-- Карточка 2: Дед Мороз и Снегурочка -->
+                <article class="bg-white rounded-3xl shadow-md border border-blue-100 p-6 flex flex-col hover:shadow-lg transition">
+                    <div class="h-44 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-2xl mb-5 flex items-center justify-center p-3">
+                        <svg viewBox="0 0 200 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Терем Деда Мороза в Великом Устюге">
+                            <!-- Терем -->
+                            <rect x="45" y="65" width="110" height="65" rx="4" fill="#b45309"/>
+                            <polygon points="35,68 100,20 165,68" fill="#1d4e89"/>
+                            <!-- Снег на крыше -->
+                            <path d="M35 68 L100 20 L165 68" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+                            <!-- Окошки -->
+                            <rect x="62" y="82" width="22" height="24" rx="4" fill="#f6c453"/>
+                            <rect x="116" y="82" width="22" height="24" rx="4" fill="#f6c453"/>
+                            <rect x="92" y="92" width="16" height="38" rx="3" fill="#78350f"/>
+                            <!-- Крыльцо и ёлочки -->
+                            <polygon points="22,128 10,128 16,98" fill="#1f7a5c"/>
+                            <polygon points="190,128 178,128 184,98" fill="#1f7a5c"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-winterDark mb-2">Где живут Дед Мороз и Снегурочка?</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Официальная родина российского Деда Мороза — старинный город <strong>Великий Устюг</strong>. Там стоит его резной деревянный терем, куда приходят миллионы писем. А его внучка Снегурочка живёт в красивом городе <strong>Кострома</strong>!
+                    </p>
+                </article>
+
+                <!-- Карточка 3: Зимний опыт -->
+                <article class="bg-white rounded-3xl shadow-md border border-blue-100 p-6 flex flex-col hover:shadow-lg transition">
+                    <div class="h-44 bg-gradient-to-br from-cyan-100 to-teal-100 rounded-2xl mb-5 flex items-center justify-center p-3">
+                        <svg viewBox="0 0 200 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Опыт с кубиком льда, солью и ниткой">
+                            <!-- Стакан с водой -->
+                            <path d="M60 45 L70 125 L130 125 L140 45 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                            <path d="M64 72 L136 72 L130 123 L70 123 Z" fill="#7dd3fc" opacity="0.6"/>
+                            <!-- Кубик льда -->
+                            <rect x="82" y="58" width="36" height="28" rx="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5"/>
+                            <!-- Ниточка -->
+                            <path d="M100 15 Q100 45 100 62" fill="none" stroke="#d94f4f" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M88 62 L112 62" stroke="#d94f4f" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Кристаллики соли -->
+                            <circle cx="94" cy="56" r="2" fill="#102a4c"/>
+                            <circle cx="104" cy="55" r="2" fill="#102a4c"/>
+                            <circle cx="99" cy="53" r="2" fill="#102a4c"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-winterDark mb-2">Опыт: поймай льдинку на ниточку!</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Положи кубик льда в воду, опусти сверху кончик нитки и посыпь щепоткой <strong>соли</strong>. Подожди 30 секунд и потяни за нитку — льдинка поднимется! Соль слегка растопила лёд, а потом вода снова замёрзла и «приклеила» нитку.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 4: ВИКТОРИНА И ЗАГАДКИ ==================== -->
+        <section id="quiz" class="scroll-mt-24 space-y-12">
+            <div class="text-center">
+                <span class="inline-block bg-red-100 text-accentRed font-extrabold text-sm px-4 py-1.5 rounded-full mb-3">Страница 4 • Проверь себя</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-winterDark">Новогодняя викторина и загадки</h2>
+            </div>
+
+            <!-- Интерактивная викторина -->
+            <div class="bg-white rounded-3xl shadow-lg border-2 border-blue-100 p-6 sm:p-10 max-w-3xl mx-auto">
+                <div id="quiz-header" class="flex items-center justify-between border-b border-blue-100 pb-4 mb-6">
+                    <span id="quiz-progress" class="font-extrabold text-winterBlue bg-blue-50 px-4 py-1.5 rounded-full text-sm">Вопрос 1 из 6</span>
+                    <span id="quiz-score-badge" class="font-extrabold text-firGreen bg-emerald-50 px-4 py-1.5 rounded-full text-sm">Баллы: 0</span>
+                </div>
+
+                <!-- Контейнер вопроса -->
+                <div id="quiz-body">
+                    <h3 id="quiz-question" class="text-xl sm:text-2xl font-black text-winterDark mb-6"></h3>
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6"></div>
+                    <div id="quiz-feedback" class="hidden p-4 rounded-2xl mb-6 font-semibold text-base fade-in"></div>
+                    <div class="flex justify-end">
+                        <button id="quiz-next-btn" type="button" onclick="nextQuestion()" class="hidden bg-winterBlue hover:bg-winterDark text-white font-extrabold px-6 py-3 rounded-2xl shadow transition">
+                            Следующий вопрос →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Итоговый экран викторины -->
+                <div id="quiz-result" class="hidden text-center py-6 fade-in">
+                    <div id="result-emoji" class="text-6xl mb-4">🏆</div>
+                    <h3 id="result-title" class="text-3xl font-black text-winterDark mb-2">Знаток Нового года!</h3>
+                    <p id="result-text" class="text-lg text-slate-600 mb-6"></p>
+                    <button type="button" onclick="restartQuiz()" class="bg-warmGold hover:bg-yellow-300 text-winterDark font-extrabold text-lg px-8 py-3.5 rounded-2xl shadow-md transition">
+                        🔄 Пройти ещё раз
+                    </button>
+                </div>
+            </div>
+
+            <!-- Блок Новогодние загадки -->
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-2xl sm:text-3xl font-black text-winterDark text-center mb-6">🧩 Новогодние загадки</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Загадка 1 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-5">
+                        <p class="font-bold text-lg text-winterDark mb-3">1. Зимой и летом одним цветом.</p>
+                        <button type="button" onclick="toggleRiddle('riddle-1', this)" class="text-sm font-extrabold text-winterBlue bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Показать ответ</button>
+                        <p id="riddle-1" class="hidden mt-3 font-extrabold text-firGreen bg-emerald-50 p-3 rounded-xl fade-in">🎄 Ёлка (или сосна)</p>
+                    </div>
+                    <!-- Загадка 2 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-5">
+                        <p class="font-bold text-lg text-winterDark mb-3">2. Белая морковка зимой на крыше растёт.</p>
+                        <button type="button" onclick="toggleRiddle('riddle-2', this)" class="text-sm font-extrabold text-winterBlue bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Показать ответ</button>
+                        <p id="riddle-2" class="hidden mt-3 font-extrabold text-firGreen bg-emerald-50 p-3 rounded-xl fade-in">🧊 Сосулька</p>
+                    </div>
+                    <!-- Загадка 3 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-5">
+                        <p class="font-bold text-lg text-winterDark mb-3">3. С неба звёздочки летят, на ладошке тают враз.</p>
+                        <button type="button" onclick="toggleRiddle('riddle-3', this)" class="text-sm font-extrabold text-winterBlue bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Показать ответ</button>
+                        <p id="riddle-3" class="hidden mt-3 font-extrabold text-firGreen bg-emerald-50 p-3 rounded-xl fade-in">❄️ Снежинки</p>
+                    </div>
+                    <!-- Загадка 4 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-5">
+                        <p class="font-bold text-lg text-winterDark mb-3">4. Кто в красной шубе с белой бородой приносит подарки в Новый год?</p>
+                        <button type="button" onclick="toggleRiddle('riddle-4', this)" class="text-sm font-extrabold text-winterBlue bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Показать ответ</button>
+                        <p id="riddle-4" class="hidden mt-3 font-extrabold text-firGreen bg-emerald-50 p-3 rounded-xl fade-in">🎅 Дед Мороз</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 5: ТВОРЧЕСКАЯ МАСТЕРСКАЯ ==================== -->
+        <section id="workshop" class="scroll-mt-24">
+            <div class="bg-gradient-to-br from-winterDark to-winterBlue text-white rounded-3xl shadow-xl p-6 sm:p-10">
+                <div class="text-center mb-10">
+                    <span class="inline-block bg-warmGold text-winterDark font-extrabold text-sm px-4 py-1.5 rounded-full mb-3">✂️ Творческая мастерская</span>
+                    <h2 class="text-3xl sm:text-4xl font-black mb-2">Вырезаем шестилучевую снежинку</h2>
+                    <p class="text-blue-100 text-lg">Тебе понадобятся: квадратный лист белой бумаги, карандаш и безопасные ножницы.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Шаг 1 -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center">
+                        <div class="h-32 flex items-center justify-center mb-3">
+                            <svg viewBox="0 0 120 120" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="20" y="20" width="80" height="80" fill="#f7fbff" rx="4"/>
+                                <line x1="20" y1="20" x2="100" y2="100" stroke="#1d4e89" stroke-width="2.5" stroke-dasharray="5,4"/>
+                                <path d="M85 35 Q92 48 80 56" fill="none" stroke="#d94f4f" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="inline-block bg-warmGold text-winterDark font-black text-xs px-3 py-1 rounded-full mb-2">ШАГ 1</span>
+                        <h3 class="font-extrabold text-lg mb-1">Сложи пополам</h3>
+                        <p class="text-sm text-blue-100">Сложи квадратный лист бумаги по диагонали, чтобы получился треугольник.</p>
+                    </div>
+
+                    <!-- Шаг 2 -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center">
+                        <div class="h-32 flex items-center justify-center mb-3">
+                            <svg viewBox="0 0 120 120" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="60,20 15,95 105,95" fill="#f7fbff"/>
+                                <line x1="60" y1="20" x2="40" y2="95" stroke="#1d4e89" stroke-width="2" stroke-dasharray="4,4"/>
+                                <line x1="60" y1="20" x2="80" y2="95" stroke="#1d4e89" stroke-width="2" stroke-dasharray="4,4"/>
+                            </svg>
+                        </div>
+                        <span class="inline-block bg-warmGold text-winterDark font-black text-xs px-3 py-1 rounded-full mb-2">ШАГ 2</span>
+                        <h3 class="font-extrabold text-lg mb-1">Сложи на 3 части</h3>
+                        <p class="text-sm text-blue-100">Загни левый и правый уголки треугольника к центру так, чтобы получилось 3 равные части.</p>
+                    </div>
+
+                    <!-- Шаг 3 -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center">
+                        <div class="h-32 flex items-center justify-center mb-3">
+                            <svg viewBox="0 0 120 120" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="60,15 35,100 85,100" fill="#f7fbff"/>
+                                <!-- Линии вырезания -->
+                                <path d="M44 70 L56 62 L48 48" fill="none" stroke="#d94f4f" stroke-width="3"/>
+                                <path d="M76 72 L64 64 L72 50" fill="none" stroke="#d94f4f" stroke-width="3"/>
+                                <line x1="32" y1="92" x2="88" y2="92" stroke="#d94f4f" stroke-width="2.5" stroke-dasharray="4,3"/>
+                            </svg>
+                        </div>
+                        <span class="inline-block bg-warmGold text-winterDark font-black text-xs px-3 py-1 rounded-full mb-2">ШАГ 3</span>
+                        <h3 class="font-extrabold text-lg mb-1">Нарисуй и вырежи</h3>
+                        <p class="text-sm text-blue-100">Отрежь лишние хвостики снизу, нарисуй узоры по краям и аккуратно вырежи ножницами.</p>
+                    </div>
+
+                    <!-- Шаг 4 -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center">
+                        <div class="h-32 flex items-center justify-center mb-3">
+                            <svg viewBox="0 0 120 120" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+                                <g stroke="#f6c453" stroke-width="4" stroke-linecap="round">
+                                    <line x1="60" y1="15" x2="60" y2="105"/>
+                                    <line x1="21" y1="38" x2="99" y2="82"/>
+                                    <line x1="99" y1="38" x2="21" y2="82"/>
+                                </g>
+                                <circle cx="60" cy="60" r="8" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <span class="inline-block bg-warmGold text-winterDark font-black text-xs px-3 py-1 rounded-full mb-2">ШАГ 4</span>
+                        <h3 class="font-extrabold text-lg mb-1">Разверни чудо!</h3>
+                        <p class="text-sm text-blue-100">Осторожно разверни бумагу — перед тобой настоящая шестилучевая снежинка!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== ПРАЗДНИЧНЫЙ ПОДВАЛ ==================== -->
+    <footer class="bg-winterDark text-blue-100 mt-16 py-10 border-t-4 border-warmGold">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-3">
+            <div class="text-3xl" aria-hidden="true">🎄 ❄️ 🎁 ⛄ ✨</div>
+            <h3 class="text-2xl font-black text-white">С наступающим Новым годом!</h3>
+            <p class="text-blue-200 max-w-xl mx-auto">
+                Пусть в новом году будет много радостных открытий, пятёрок, верных друзей и настоящих зимних чудес!
+            </p>
+            <p class="text-xs text-blue-300/70 pt-3">
+                Образовательный портал «Волшебный мир Нового года» • Для учеников 1–4 классов
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== СКРИПТЫ ИНТЕРАКТИВНОСТИ ==================== -->
+    <script>
+        // 1. Генерация плавно падающих снежинок в шапке
+        (function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            const symbols = ['❄', '❅', '❆', '•'];
+            const count = 28;
+
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 7 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 6) + 's';
+                container.appendChild(flake);
+            }
+        })();
+
+        // 2. Мобильное меню
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Переключение интересных фактов в карточках стран
+        function toggleFact(id, btn) {
+            const box = document.getElementById(id);
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            btn.textContent = isHidden ? '🙈 Скрыть факт' : '✨ Узнать интересный факт';
+        }
+
+        // 4. Переключение ответов на загадки
+        function toggleRiddle(id, btn) {
+            const answer = document.getElementById(id);
+            const isHidden = answer.classList.contains('hidden');
+            answer.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Скрыть ответ' : 'Показать ответ';
+        }
+
+        // 5. Интерактивная викторина (6 вопросов)
+        const quizData = [
+            {
+                question: 'Какой царь издал указ отмечать Новый год в России 1 января?',
+                options: ['Иван Грозный', 'Пётр I', 'Александр Пушкин', 'Ярослав Мудрый'],
+                correct: 1,
+                explanation: 'Верно! В 1699 году царь Пётр I велел праздновать Новый год 1 января и украшать дома еловыми ветками.'
+            },
+            {
+                question: 'В какой стране на Новый год нужно успеть съесть 12 виноградин под бой часов?',
+                options: ['В Японии', 'В Финляндии', 'В Испании', 'В Италии'],
+                correct: 2,
+                explanation: 'Точно! В Испании съедают 12 виноградин — по одной на каждый удар часов, чтобы все 12 месяцев были счастливыми.'
+            },
+            {
+                question: 'Сколько раз звонят в колокол в японских храмах в новогоднюю ночь?',
+                options: ['12 раз', '50 раз', '108 раз', '365 раз'],
+                correct: 2,
+                explanation: 'Правильно! 108 ударов колокола помогают прогнать все плохие мысли и обиды уходящего года.'
+            },
+            {
+                question: 'Сколько лучиков обычно у настоящей снежинки?',
+                options: ['4 лучика', '5 лучиков', '6 лучиков', '8 лучиков'],
+                correct: 2,
+                explanation: 'Молодец! Молекулы воды при замерзании образуют шестиугольник, поэтому у снежинки 6 лучей.'
+            },
+            {
+                question: 'Какой город считается официальной родиной российского Деда Мороза?',
+                options: ['Великий Устюг', 'Сочи', 'Казань', 'Владивосток'],
+                correct: 0,
+                explanation: 'Верно! Терем Деда Мороза находится в старинном городе Великий Устюг.'
+            },
+            {
+                question: 'Что нужно насыпать на кубик льда, чтобы поймать его на ниточку в зимнем опыте?',
+                options: ['Сахар', 'Муку', 'Соль', 'Перец'],
+                correct: 2,
+                explanation: 'Отлично! Щепотка соли слегка растапливает лёд, а затем вода снова замерзает и крепко прихватывает ниточку.'
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const q = quizData[currentQuestionIndex];
+
+            document.getElementById('quiz-progress').textContent = `Вопрос ${currentQuestionIndex + 1} из ${quizData.length}`;
+            document.getElementById('quiz-score-badge').textContent = `Баллы: ${score}`;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-opt-btn text-left p-4 rounded-2xl border-2 border-blue-100 bg-snowWhite hover:border-winterBlue hover:bg-blue-50 font-bold text-winterDark transition';
+                btn.textContent = optionText;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectAnswer(selectedIndex, clickedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizData[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const feedback = document.getElementById('quiz-feedback');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-winterBlue', 'hover:bg-blue-50');
+                if (idx === q.correct) {
+                    btn.classList.add('border-firGreen', 'bg-emerald-50', 'text-firGreen');
+                }
+            });
+
+            if (selectedIndex === q.correct) {
+                score++;
+                document.getElementById('quiz-score-badge').textContent = `Баллы: ${score}`;
+                feedback.className = 'p-4 rounded-2xl mb-6 font-semibold text-base bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in';
+                feedback.textContent = '🎉 ' + q.explanation;
+            } else {
+                clickedBtn.classList.add('border-accentRed', 'bg-red-50', 'text-accentRed');
+                feedback.className = 'p-4 rounded-2xl mb-6 font-semibold text-base bg-red-50 border border-red-200 text-red-900 fade-in';
+                feedback.textContent = '❄️ Почти угадал! ' + q.explanation;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = currentQuestionIndex === quizData.length - 1 ? 'Посмотреть результат 🏆' : 'Следующий вопрос →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('quiz-body').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+
+            const title = document.getElementById('result-title');
+            const text = document.getElementById('result-text');
+            const emoji = document.getElementById('result-emoji');
+
+            if (score === quizData.length) {
+                emoji.textContent = '🏆';
+                title.textContent = 'Настоящий Знаток Нового года!';
+                text.textContent = `Ты ответил правильно на все ${score} из ${quizData.length} вопросов! Дед Мороз тобой гордится!`;
+            } else if (score >= 4) {
+                emoji.textContent = '🌟';
+                title.textContent = 'Отличный результат!';
+                text.textContent = `Ты набрал ${score} из ${quizData.length} баллов! Ты отлично знаешь новогодние традиции и секреты зимы.`;
+            } else {
+                emoji.textContent = '⛄';
+                title.textContent = 'Хорошая попытка!';
+                text.textContent = `Ты набрал ${score} из ${quizData.length} баллов. Прочитай разделы сайта ещё раз и попробуй побить рекорд!`;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderQuestion();
+        }
+
+        // Запуск викторины при загрузке страницы
+        renderQuestion();
+    </script>
+</body>
+</html>
+```
